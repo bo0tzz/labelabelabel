@@ -1,6 +1,6 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { createBitmap, type Bitmap } from '#lib/bitmap.js';
-import { ptMediaId, type MediaGeometry } from '#lib/media.js';
+import { dotsToMm, ptMediaId, type MediaGeometry } from '#lib/media.js';
 import { guessPartNumber, PT_MEDIA, type PtMedia } from '#lib/printers/brother-pt/media.js';
 import type { LoadedMedia, PrinterStatus } from '#lib/printers/types.js';
 import { IppClient, IppError } from '#lib/server/ipp.js';
@@ -15,6 +15,23 @@ export interface BrotherPtConfig {
 	/** IPP gives job tracking; raw port 9100 is fire-and-forget. */
 	transport?: 'ipp' | 'raw';
 	community?: string;
+}
+
+/** Well under the 30 mm/s the printer is specified for, so deadlines don't cut jobs short. */
+const SLOWEST_MM_PER_S = 10;
+
+/** How long printing `pages` may take, from the tape they use, with slack for the printer to start. */
+export function printDeadlineMs(
+	pages: Bitmap[],
+	options: Pick<PrintJobOptions, 'media' | 'highRes'>
+) {
+	const { media } = options;
+	const dpiAlong = options.highRes && media.highRes ? media.dpi * 2 : media.dpi;
+	const tapeMm = pages.reduce(
+		(mm, page) => mm + Math.max(media.minTapeMm, dotsToMm(page.width, dpiAlong) + media.feedMm * 2),
+		media.minTapeMm
+	);
+	return 30_000 + (tapeMm / SLOWEST_MM_PER_S) * 1000;
 }
 
 function loadedMedia(status: PtStatus): LoadedMedia | null {
@@ -76,13 +93,16 @@ export class BrotherPtDriver implements PrinterDriver {
 			mirror: options.mirror
 		});
 
+		const deadlineMs = printDeadlineMs(pages, options);
+		// Waiting for the job leaves time to clear a problem like an open cover.
+		const waitMs = Math.max(5 * 60_000, deadlineMs);
 		if (this.config.transport === 'raw') {
 			await sendRaw(this.config.host, job);
-			return { done: this.#waitIdle(), cancel: async () => {} };
+			return { done: this.#waitIdle(waitMs), cancel: async () => {} };
 		}
 
-		const jobId = await this.#ipp.printJob(job, options.name);
-		return { done: this.#waitJob(jobId), cancel: () => this.#ipp.cancelJob(jobId) };
+		const jobId = await this.#ipp.printJob(job, options.name, { timeoutMs: deadlineMs });
+		return { done: this.#waitJob(jobId, waitMs), cancel: () => this.#ipp.cancelJob(jobId) };
 	}
 
 	feed(media: MediaGeometry): Promise<SubmittedJob> {
@@ -92,15 +112,16 @@ export class BrotherPtDriver implements PrinterDriver {
 		});
 	}
 
-	async #waitJob(jobId: number) {
-		const deadline = Date.now() + 5 * 60_000;
+	async #waitJob(jobId: number, timeoutMs: number) {
+		const deadline = Date.now() + timeoutMs;
 		while (Date.now() < deadline) {
 			await sleep(500);
 			let state: string;
 			try {
 				({ state } = await this.#ipp.jobState(jobId));
 			} catch (e) {
-				if (e instanceof IppError && e.jobGone) return this.#waitIdle();
+				if (e instanceof IppError && e.jobGone)
+					return this.#waitIdle(Math.max(30_000, deadline - Date.now()));
 				continue;
 			}
 			if (state === 'completed') return;
@@ -115,8 +136,8 @@ export class BrotherPtDriver implements PrinterDriver {
 		throw new Error('timed out waiting for the printer');
 	}
 
-	async #waitIdle() {
-		const deadline = Date.now() + 5 * 60_000;
+	async #waitIdle(timeoutMs: number) {
+		const deadline = Date.now() + timeoutMs;
 		let idleCount = 0;
 		while (Date.now() < deadline) {
 			await sleep(500);

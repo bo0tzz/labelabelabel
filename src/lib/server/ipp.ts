@@ -39,7 +39,7 @@ export class IppClient {
 	async #request(
 		operationId: number,
 		attributes: { tag: number; name: string; value: unknown }[],
-		data?: Uint8Array
+		{ data, timeoutMs = this.timeoutMs }: { data?: Uint8Array; timeoutMs?: number } = {}
 	) {
 		const body = ipp.request.encode({
 			version: { major: 1, minor: 1 },
@@ -63,7 +63,7 @@ export class IppClient {
 			method: 'POST',
 			headers: { 'content-type': 'application/ipp' },
 			body: new Uint8Array(body),
-			signal: AbortSignal.timeout(this.timeoutMs)
+			signal: AbortSignal.timeout(timeoutMs)
 		});
 		if (!res.ok) throw new Error(`IPP HTTP ${res.status}`);
 		const response = ipp.response.decode(Buffer.from(await res.arrayBuffer()));
@@ -76,14 +76,22 @@ export class IppClient {
 			);
 	}
 
-	async printJob(document: Uint8Array, jobName: string, format = 'application/octet-stream') {
+	/**
+	 * The printer reads the document as it prints and answers once it has all of it, so a long
+	 * job needs a deadline to match.
+	 */
+	async printJob(
+		document: Uint8Array,
+		jobName: string,
+		{ format = 'application/octet-stream', timeoutMs }: { format?: string; timeoutMs?: number } = {}
+	) {
 		const group = await this.#request(
 			C.PRINT_JOB,
 			[
 				{ tag: C.NAME_WITHOUT_LANG, name: 'job-name', value: jobName },
 				{ tag: C.MIME_MEDIA_TYPE, name: 'document-format', value: format }
 			],
-			document
+			{ data: document, timeoutMs }
 		);
 		const id = group(C.JOB_ATTRIBUTES_TAG)['job-id']?.[0];
 		if (typeof id !== 'number') throw new Error('printer did not return a job id');
