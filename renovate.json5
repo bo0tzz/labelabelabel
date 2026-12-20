@@ -11,6 +11,11 @@
 	pinDigests: true,
 	rebaseWhen: 'conflicted',
 	packageRules: [
+		// pnpm refuses to install packages published less than a day ago, so PRs for newer ones fail.
+		{
+			matchDatasources: ['npm'],
+			minimumReleaseAge: '1 day'
+		},
 		{
 			groupName: 'svelte',
 			matchPackageNames: [
