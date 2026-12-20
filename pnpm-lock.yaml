@@ -219,8 +219,8 @@ importers:
         specifier: 6.0.2
         version: 6.0.2
       net-snmp:
-        specifier: 3.29.2
-        version: 3.29.2
+        specifier: 3.29.3
+        version: 3.29.3
       qrcode:
         specifier: 1.5.4
         version: 1.5.4
@@ -1792,8 +1792,8 @@ packages:
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
 
-  net-snmp@3.29.2:
-    resolution: {integrity: sha512-ZXQyrPayCUaZxkxXBvExAYjkvZsPDBYUpK8ljIzrA5a/jByYR4REr/hpbld9wJ0tCr8d/pM7pSogDC0B/syiXQ==}
+  net-snmp@3.29.3:
+    resolution: {integrity: sha512-TgJ4/wOH2dh6nOxb4kqd5tG3eBFvLmCC/EdjawZzBlmlN7Nj2WYazuxU96e3aJZNcVsMNmOsPEF4/UFtAGKIBA==}
 
   node-addon-api@8.9.2:
     resolution: {integrity: sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==}
@@ -3423,7 +3423,7 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  net-snmp@3.29.2:
+  net-snmp@3.29.3:
     dependencies:
       asn1-ber: 1.2.2
       smart-buffer: 4.2.0
