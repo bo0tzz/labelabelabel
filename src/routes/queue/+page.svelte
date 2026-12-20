@@ -3,7 +3,7 @@
 	import { cancelJob, forceJob, history, print } from '#lib/api/jobs.remote.js';
 	import { printerState } from '#lib/api/printers.remote.js';
 	import LabelThumb from '#lib/components/LabelThumb.svelte';
-	import { tapeMismatch } from '#lib/printers/match.js';
+	import { canForce, tapeMismatch } from '#lib/printers/match.js';
 
 	const jobs = history();
 	const live = printerState();
@@ -36,7 +36,7 @@
 	};
 
 	const forceable = (job: Job) =>
-		job.status === 'waiting' && tapeMismatch(job.doc.media, loaded) === 'colour';
+		job.status === 'waiting' && canForce(tapeMismatch(job.doc.media, loaded));
 </script>
 
 {#snippet header(job: Job)}

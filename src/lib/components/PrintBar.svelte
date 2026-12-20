@@ -3,8 +3,8 @@
 	import { cancelJob, forceJob, print } from '#lib/api/jobs.remote.js';
 	import type { PrinterSnapshot } from '#lib/api/printers.remote.js';
 	import type { Editor } from '#lib/client/editor.svelte.js';
-	import { tapeLabel } from '#lib/colors.js';
-	import { defaultHalfCut, tapeMismatch, wantedTape } from '#lib/printers/match.js';
+	import { canForce, defaultHalfCut, tapeMismatch } from '#lib/printers/match.js';
+	import { describeTape } from '#lib/tapes.js';
 	import NumberField from './NumberField.svelte';
 
 	interface Props {
@@ -33,7 +33,7 @@
 	interface Outcome {
 		action: 'none' | 'queue' | 'print';
 		hint?: string;
-		/** The tape only differs in colour, so the label can be printed on it anyway. */
+		/** The tape only differs in kind or colour, so the label can be printed on it anyway. */
 		force?: boolean;
 	}
 
@@ -51,8 +51,8 @@
 		if (mismatch) {
 			return {
 				action: 'queue',
-				force: mismatch === 'colour',
-				hint: `Waits for ${wantedTape(editor.doc.media, mismatch)}. Loaded: ${loaded.name}, ${tapeLabel(loaded)}.`
+				force: canForce(mismatch),
+				hint: `Waits for ${describeTape(editor.doc.media)}. Loaded: ${describeTape(loaded)}.`
 			};
 		}
 		return { action: 'print' };
@@ -138,7 +138,7 @@
 		<div class="row">
 			{#if job.status === 'waiting'}
 				<span class="warn">Waiting: {job.error}</span>
-				{#if mismatch === 'colour'}
+				{#if canForce(mismatch)}
 					<button onclick={() => forceJob(job.id)}>Print anyway</button>
 				{/if}
 				<button onclick={() => cancelJob(job.id)}>Cancel</button>

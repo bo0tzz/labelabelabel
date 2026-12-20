@@ -3,8 +3,9 @@ import { randomUUID } from 'node:crypto';
 import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 import type { Label } from '#lib/label/types.js';
 import { getMedia } from '#lib/media.js';
-import { defaultHalfCut, tapeMismatch, wantedTape } from '#lib/printers/match.js';
+import { canForce, defaultHalfCut, tapeMismatch } from '#lib/printers/match.js';
 import type { LoadedMedia, PrinterInfo, PrinterStatus } from '#lib/printers/types.js';
+import { describeTape } from '#lib/tapes.js';
 import { renderLabel } from '#lib/render/render.js';
 import type { FontRegistry } from '#lib/render/fonts.js';
 import type { Db } from '../db/open.js';
@@ -258,8 +259,8 @@ export class PrinterService {
 	/** Why this job can't print on the loaded tape. */
 	#tapeBlocker(printer: Printer, doc: Label, options: JobOptions | null): string | null {
 		const mismatch = tapeMismatch(doc.media, printer.status.media);
-		if (!mismatch || (mismatch === 'colour' && options?.force)) return null;
-		return mismatch === 'no-tape' ? 'no tape' : `needs ${wantedTape(doc.media, mismatch)}`;
+		if (!mismatch || (canForce(mismatch) && options?.force)) return null;
+		return mismatch === 'no-tape' ? 'no tape' : `needs ${describeTape(doc.media)}`;
 	}
 
 	/**

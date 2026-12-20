@@ -29,6 +29,8 @@ export type Align = 'start' | 'center' | 'end';
 export interface MediaRef {
 	/** Geometry id from the media catalog, e.g. `tze-12`. */
 	id: string;
+	/** Kind of cassette, e.g. `non-laminated`; omitted means any. */
+	kind?: string;
 	/** Preferred colours; omitted means any. */
 	tape?: string;
 	text?: string;

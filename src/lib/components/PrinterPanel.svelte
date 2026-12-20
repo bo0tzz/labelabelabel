@@ -1,8 +1,7 @@
 <script lang="ts">
 	import { cancelJob } from '#lib/api/jobs.remote.js';
 	import { feedAndCut, type PrinterSnapshot } from '#lib/api/printers.remote.js';
-	import { tapeLabel } from '#lib/colors.js';
-	import { kindName, tapeLengthMm } from '#lib/tapes.js';
+	import { describeTape, kindName, tapeLengthMm } from '#lib/tapes.js';
 	import TapeSwatch from './TapeSwatch.svelte';
 
 	let { snapshot }: { snapshot: PrinterSnapshot | undefined } = $props();
@@ -63,7 +62,7 @@
 			<p class="tape">
 				<TapeSwatch tape={media.tape} text={media.text} large />
 				<span>
-					{media.name}, {tapeLabel(media)}
+					{describeTape(media)}
 					<br />
 					<span class="muted">
 						{kindName(media.kind)}

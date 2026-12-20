@@ -1,10 +1,8 @@
-import { tapeLabel } from '#lib/colors.js';
 import type { MediaRef } from '#lib/label/types.js';
-import { getMedia } from '#lib/media.js';
 import type { LoadedMedia } from './types.js';
 
-/** Why a label can't print on the loaded tape. Only a colour mismatch can be overridden. */
-export type TapeMismatch = 'no-tape' | 'size' | 'colour';
+/** Why a label can't print on the loaded tape. */
+export type TapeMismatch = 'no-tape' | 'size' | 'kind' | 'colour';
 
 export function tapeMismatch(
 	want: MediaRef,
@@ -12,17 +10,16 @@ export function tapeMismatch(
 ): TapeMismatch | null {
 	if (!loaded) return 'no-tape';
 	if (loaded.id !== want.id) return 'size';
+	if (want.kind && want.kind !== loaded.kind) return 'kind';
 	if ((want.tape && want.tape !== loaded.tape) || (want.text && want.text !== loaded.text)) {
 		return 'colour';
 	}
 	return null;
 }
 
-/** The tape a label is waiting for, e.g. `24 mm` or `black on white`. */
-export function wantedTape(want: MediaRef, mismatch: TapeMismatch): string {
-	if (mismatch === 'colour') return tapeLabel(want);
-	const name = getMedia(want.id)?.name ?? want.id;
-	return want.tape || want.text ? `${name}, ${tapeLabel(want)}` : name;
+/** The printer refuses another width, but prints on another kind or colour of tape if told to. */
+export function canForce(mismatch: TapeMismatch | null) {
+	return mismatch === 'kind' || mismatch === 'colour';
 }
 
 /** Laminated tape is half cut unless asked otherwise, so the blank lead stays on the backing. */

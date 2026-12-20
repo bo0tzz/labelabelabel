@@ -71,7 +71,7 @@
 
 	$effect(() => {
 		if (!ready || !loaded || !editor.pristineMedia) return;
-		const tape = { id: loaded.id, tape: loaded.tape, text: loaded.text };
+		const tape = { id: loaded.id, kind: loaded.kind, tape: loaded.tape, text: loaded.text };
 		untrack(() => editor.followLoadedTape(tape));
 	});
 

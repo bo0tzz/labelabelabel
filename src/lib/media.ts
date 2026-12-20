@@ -62,7 +62,12 @@ export function dotsToMm(dots: number, dpi: number) {
 	return (dots * 25.4) / dpi;
 }
 
-/** Identifies a tape by width and colours, e.g. to compare a label's tape with the loaded one. */
-export function mediaKey(media: { id: string; tape?: string | null; text?: string | null }) {
-	return `${media.id}|${media.tape ?? ''}|${media.text ?? ''}`;
+/** Identifies a tape by width, kind and colours, e.g. to compare a label's tape with the loaded one. */
+export function mediaKey(media: {
+	id: string;
+	kind?: string | null;
+	tape?: string | null;
+	text?: string | null;
+}) {
+	return `${media.id}|${media.kind ?? ''}|${media.tape ?? ''}|${media.text ?? ''}`;
 }

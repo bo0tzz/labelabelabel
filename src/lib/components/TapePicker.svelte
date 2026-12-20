@@ -1,15 +1,8 @@
 <script lang="ts">
-	import type { Label, MediaRef } from '#lib/label/types.js';
+	import type { Label } from '#lib/label/types.js';
+	import type { TapeOption } from '#lib/tapes.js';
 	import LabelThumb from './LabelThumb.svelte';
 	import TapeSwatch from './TapeSwatch.svelte';
-
-	export interface TapeOption {
-		key: string;
-		media: MediaRef;
-		title: string;
-		detail?: string;
-		loaded?: boolean;
-	}
 
 	interface Props {
 		options: TapeOption[];

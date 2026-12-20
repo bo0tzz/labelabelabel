@@ -37,8 +37,8 @@ class FakeDriver implements PrinterDriver {
 	close() {}
 }
 
-function qr(mediaId: string, colours: Partial<Label['media']> = {}): Label {
-	return { v: 1, media: { id: mediaId, ...colours }, blocks: [{ id: 'q', type: 'qr', data: 'x' }] };
+function qr(mediaId: string, media: Partial<Label['media']> = {}): Label {
+	return { v: 1, media: { id: mediaId, ...media }, blocks: [{ id: 'q', type: 'qr', data: 'x' }] };
 }
 
 async function setup() {
@@ -81,9 +81,19 @@ describe('PrinterService', () => {
 		const { service, job, settle } = await setup();
 		const id = service.submit({ doc: qr('tze-12', { tape: 'yellow' }), name: 'y' });
 		await settle(id, 'waiting');
-		expect(job(id).error).toBe('needs any on yellow');
+		expect(job(id).error).toBe('needs 12 mm, any on yellow');
 		service.force(id);
 		await settle(id, 'done');
+	});
+
+	it('waits for the right kind of tape unless forced', async () => {
+		const { service, driver, job, settle } = await setup();
+		const id = service.submit({ doc: qr('tze-12', { kind: 'non-laminated' }), name: 'n' });
+		await settle(id, 'waiting');
+		expect(job(id).error).toBe('needs 12 mm non-laminated');
+		service.force(id);
+		await settle(id, 'done');
+		expect(driver.printed.map((p) => p.name)).toEqual(['n']);
 	});
 
 	it('holds everything while the printer is offline', async () => {

@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { listTapes } from '#lib/api/tapes.remote.js';
 	import type { Editor } from '#lib/client/editor.svelte.js';
-	import { tapeLabel } from '#lib/colors.js';
-	import { getMedia, MEDIA, mediaKey, type MediaGeometry } from '#lib/media.js';
+	import { mediaKey, type MediaGeometry } from '#lib/media.js';
 	import type { LoadedMedia } from '#lib/printers/types.js';
 	import type { RenderedLabel } from '#lib/render/render.js';
 	import NumberField from './NumberField.svelte';
-	import TapePicker, { type TapeOption } from './TapePicker.svelte';
+	import { tapeOptions } from '#lib/tapes.js';
+	import TapePicker from './TapePicker.svelte';
 
 	interface Props {
 		editor: Editor;
@@ -23,35 +23,7 @@
 		rendered.issues.find((i) => !i.info && !i.blockId && i.field === 'length')
 	);
 
-	const tapeOptions = $derived.by((): TapeOption[] => {
-		const loadedKey = loaded ? mediaKey(loaded) : undefined;
-		const options: TapeOption[] = (tapes.current ?? [])
-			.filter((t) => t.status !== 'empty')
-			.map((t) => {
-				const key = mediaKey({ ...t, id: t.mediaId });
-				return {
-					key,
-					media: { id: t.mediaId, tape: t.tape ?? undefined, text: t.text ?? undefined },
-					title: `${getMedia(t.mediaId)?.name ?? t.mediaId}, ${tapeLabel(t)}`,
-					detail: [t.partNumber, t.status === 'low' ? 'low' : ''].filter(Boolean).join(' · '),
-					loaded: key === loadedKey
-				};
-			});
-		// Nothing has been inserted yet, so there is nothing else to offer.
-		if (!options.length) {
-			for (const m of MEDIA) options.push({ key: mediaKey(m), media: { id: m.id }, title: m.name });
-		}
-		const current = mediaKey(editor.doc.media);
-		if (!options.some((o) => o.key === current)) {
-			options.unshift({
-				key: current,
-				media: editor.doc.media,
-				title: `${media.name}, ${tapeLabel(editor.doc.media)}`,
-				detail: 'not in your tapes'
-			});
-		}
-		return options;
-	});
+	const options = $derived(tapeOptions(tapes.current ?? [], loaded, editor.doc.media));
 
 	function toggleFixedLength(fixed: boolean) {
 		editor.doc.length = fixed ? Math.ceil(rendered.tapeMm) : undefined;
@@ -62,7 +34,7 @@
 	<div class="field">
 		<span class="muted small">Tape</span>
 		<TapePicker
-			options={tapeOptions}
+			{options}
 			current={mediaKey(editor.doc.media)}
 			doc={editor.doc}
 			vars={editor.vars}
