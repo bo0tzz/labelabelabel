@@ -13,7 +13,7 @@ Web app for designing and printing labels on a Brother PT-P750W.
 
 ```sh
 docker run -p 3000:3000 -v labelabelabel:/data -e PRINTER_HOST=192.168.178.109 \
-  ghcr.io/bo0tzz/labelabelabel:0.1.0 # x-release-please-version
+  ghcr.io/bo0tzz/labelabelabel:0.1.1 # x-release-please-version
 ```
 
 Releases are tagged by version; `main` and `sha-<commit>` track the main branch.
