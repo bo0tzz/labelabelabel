@@ -31,7 +31,7 @@ export function printDeadlineMs(
 		(mm, page) => mm + Math.max(media.minTapeMm, dotsToMm(page.width, dpiAlong) + media.feedMm * 2),
 		media.minTapeMm
 	);
-	return 30_000 + (tapeMm / SLOWEST_MM_PER_S) * 1000;
+	return Math.ceil(30_000 + (tapeMm / SLOWEST_MM_PER_S) * 1000);
 }
 
 function loadedMedia(status: PtStatus): LoadedMedia | null {
