@@ -11,8 +11,7 @@
 </script>
 
 <span
-	class="swatch"
-	class:large
+	class={['swatch', { large }]}
 	style:background={tape ? tapeColor(tape) : 'transparent'}
 	style:color={textColor(text ?? undefined)}
 	title={known ? `${text ?? 'any'} on ${tape ?? 'any'}` : 'any colour'}

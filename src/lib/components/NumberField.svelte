@@ -63,7 +63,7 @@
 	}
 </script>
 
-<label class="field" class:invalid={!!message}>
+<label class={['field', { invalid: message }]}>
 	{label}
 	<input
 		type="number"

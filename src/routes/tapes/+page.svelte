@@ -39,8 +39,8 @@
 		</thead>
 		<tbody>
 			{#each tapes.current ?? [] as tape (tape.id)}
-				{@const length = tapeLengthMm(tape)}
-				{@const left = Math.max(0, length - tape.usedMm)}
+				{const length = $derived(tapeLengthMm(tape))}
+				{const left = $derived(Math.max(0, length - tape.usedMm))}
 				<tr>
 					<td class="name">
 						<TapeSwatch tape={tape.tape} text={tape.text} />
@@ -118,8 +118,10 @@
 								</label>
 								<button
 									title="Start counting from a full cassette again"
-									onclick={() => newCassette(tape.id)}>New cassette</button
+									onclick={() => newCassette(tape.id)}
 								>
+									New cassette
+								</button>
 							</div>
 						</td>
 					</tr>

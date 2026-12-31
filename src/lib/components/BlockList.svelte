@@ -44,8 +44,8 @@
 
 <section class="blocks">
 	{#each editor.doc.blocks as block, i (block.id)}
-		{@const issues = blockIssues(block.id)}
-		<div class="block" class:selected={block.id === editor.selectedId}>
+		{const issues = $derived(blockIssues(block.id))}
+		<div class={['block', { selected: block.id === editor.selectedId }]}>
 			<div class="head">
 				<button
 					class="summary"
@@ -57,21 +57,25 @@
 						class="text"
 						style:font-family={block.type === 'text'
 							? `${cssFamily(block.font)}, system-ui`
-							: undefined}>{summary(block)}</span
+							: undefined}
 					>
+						{summary(block)}
+					</span>
 					{#if issues.some((i) => !i.info)}
 						<span class="warn" title={issues.find((i) => !i.info)?.message}>!</span>
 					{/if}
 				</button>
 				{#if !editor.free}
-					<button title="Move left" disabled={i === 0} onclick={() => editor.move(block.id, -1)}
-						>←</button
-					>
+					<button title="Move left" disabled={i === 0} onclick={() => editor.move(block.id, -1)}>
+						←
+					</button>
 					<button
 						title="Move right"
 						disabled={i === editor.doc.blocks.length - 1}
-						onclick={() => editor.move(block.id, 1)}>→</button
+						onclick={() => editor.move(block.id, 1)}
 					>
+						→
+					</button>
 				{/if}
 				<button title="Remove" onclick={() => editor.remove(block.id)}>×</button>
 			</div>
