@@ -182,21 +182,25 @@
 			<div class="segmented" role="group" aria-label="Tool">
 				{#each [['select', 'Select'], ['pen', 'Pen'], ['eraser', 'Eraser']] as const as [tool, name] (tool)}
 					<button
-						class:active={editor.tool === tool}
+						class={{ active: editor.tool === tool }}
 						aria-pressed={editor.tool === tool}
-						onclick={() => editor.setTool(tool, rendered.dpi)}>{name}</button
+						onclick={() => editor.setTool(tool, rendered.dpi)}
 					>
+						{name}
+					</button>
 				{/each}
 			</div>
 			{#if editor.tool !== 'select'}
 				<div class="segmented" role="group" aria-label="Size">
 					{#each [1, 2, 3, 5, 8] as size (size)}
 						<button
-							class:active={editor.brush === size}
+							class={{ active: editor.brush === size }}
 							aria-pressed={editor.brush === size}
 							title="{size} dots"
-							onclick={() => (editor.brush = size)}>{size}</button
+							onclick={() => (editor.brush = size)}
 						>
+							{size}
+						</button>
 					{/each}
 				</div>
 			{/if}
@@ -204,7 +208,7 @@
 		<span class="spacer"></span>
 		<div class="segmented" role="group" aria-label="Zoom">
 			<button title="Zoom out" disabled={zoom === null} onclick={() => zoomBy(-1)}>−</button>
-			<button title="Fit" class:active={zoom === null} onclick={() => (zoom = null)}>
+			<button title="Fit" class={{ active: zoom === null }} onclick={() => (zoom = null)}>
 				{zoom === null ? 'fit' : `${zoom}×`}
 			</button>
 			<button title="Zoom in" onclick={() => zoomBy(1)}>+</button>

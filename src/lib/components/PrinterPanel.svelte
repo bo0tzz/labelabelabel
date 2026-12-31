@@ -34,7 +34,7 @@
 	{:else if !printer.status.online}
 		<span class="dot bad"></span> offline
 	{:else}
-		<span class="dot" class:busy={printer.busy} class:bad={printer.status.errors.length > 0}></span>
+		<span class={['dot', { busy: printer.busy, bad: printer.status.errors.length > 0 }]}></span>
 		{#if printer.status.errors.length}
 			<span class="bad">{printer.status.errors.join(', ')}</span>
 		{:else if media}
@@ -57,7 +57,7 @@
 				<span class="muted">{printer.model}</span>
 			{/if}
 		</p>
-		<p class:bad={!printer.status.online || printer.status.errors.length > 0}>{stateText}</p>
+		<p class={{ bad: !printer.status.online || printer.status.errors.length > 0 }}>{stateText}</p>
 		{#if media}
 			<p class="tape">
 				<TapeSwatch tape={media.tape} text={media.text} large />
@@ -85,7 +85,7 @@
 				{#each queue as job (job.id)}
 					<li class="row">
 						<span class="name">{job.name}</span>
-						<span class:warn={job.status === 'waiting'} class="muted">
+						<span class={['muted', { warn: job.status === 'waiting' }]}>
 							{job.status === 'waiting' ? job.error : job.status}
 						</span>
 						<button onclick={() => cancelJob(job.id)}>Cancel</button>

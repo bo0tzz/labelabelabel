@@ -32,7 +32,10 @@
 	{#if open}
 		<div class="list">
 			{#each options as option (option.key)}
-				<button class="option" class:selected={option.key === current} onclick={() => pick(option)}>
+				<button
+					class={['option', { selected: option.key === current }]}
+					onclick={() => pick(option)}
+				>
 					<span class="meta">
 						<span>{option.title}</span>
 						{#if option.detail}<span class="muted">{option.detail}</span>{/if}

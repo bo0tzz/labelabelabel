@@ -43,9 +43,11 @@
 	<strong>{job.name}</strong>
 	{#if job.copies > 1}<span class="muted">×{job.copies}</span>{/if}
 	<span
-		class:bad={job.status === 'failed'}
-		class:warn={job.status === 'waiting'}
-		class:muted={job.status !== 'failed' && job.status !== 'waiting'}
+		class={{
+			bad: job.status === 'failed',
+			warn: job.status === 'waiting',
+			muted: job.status !== 'failed' && job.status !== 'waiting'
+		}}
 	>
 		{STATUS[job.status]}{job.error ? `: ${job.error}` : ''}
 	</span>

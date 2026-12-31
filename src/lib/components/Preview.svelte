@@ -448,9 +448,7 @@
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<div
 			bind:this={tapeElement}
-			class="tape"
-			class:interactive
-			class:portrait
+			class={['tape', { interactive, portrait }]}
 			style:left={portrait ? `${tapeCss}px` : undefined}
 			style:width="{lengthCss}px"
 			style:height="{tapeCss}px"
@@ -459,7 +457,7 @@
 			aria-label={interactive ? 'Label preview' : undefined}
 			onkeydown={keydown}
 		>
-			<canvas bind:this={canvas} class:shrunk={scale < 1}></canvas>
+			<canvas bind:this={canvas} class={{ shrunk: scale < 1 }}></canvas>
 			{#if draw}
 				<!-- Only the drawing takes touches, so the rest of the preview scrolls as usual. -->
 				{#each boxes.filter((b) => b.id === draw.block.id) as layout (layout.id)}
@@ -479,13 +477,17 @@
 				{/each}
 			{:else if interactive}
 				{#each boxes as layout (layout.id)}
-					{@const shown = !free && preview?.id === layout.id ? preview.box : layout}
+					{const shown = $derived(!free && preview?.id === layout.id ? preview.box : layout)}
 					<div
-						class="box"
-						class:selected={layout.id === selectedId}
-						class:problem={problemIds.includes(layout.id)}
-						class:free
-						class:dragging={!free && preview?.id === layout.id}
+						class={[
+							'box',
+							{
+								selected: layout.id === selectedId,
+								problem: problemIds.includes(layout.id),
+								free,
+								dragging: !free && preview?.id === layout.id
+							}
+						]}
 						style:left="{cssX(feed + shown.x)}px"
 						style:width="{cssX(shown.width)}px"
 						style:top="{cssY(top + shown.y)}px"

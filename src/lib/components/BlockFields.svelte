@@ -78,7 +78,7 @@
 
 	{#if block.type === 'text'}
 		<div class="wide text">
-			<label class:invalid={!!issueFor('text')}>
+			<label class={{ invalid: issueFor('text') }}>
 				Text
 				<textarea
 					rows="2"
@@ -99,7 +99,7 @@
 				<SymbolPicker font={block.font} oninsert={insert} />
 			</div>
 		{/if}
-		<label class:invalid={!!issueFor('font')}>
+		<label class={{ invalid: issueFor('font') }}>
 			Font
 			<select
 				value={font?.pair?.filled ?? block.font}
@@ -200,7 +200,7 @@
 			Fill height
 		</label>
 	{:else if block.type === 'qr'}
-		<label class="wide" class:invalid={!!issueFor('data')}>
+		<label class={['wide', { invalid: issueFor('data') }]}>
 			Content
 			<input type="text" bind:value={block.data} />
 			{#if issueFor('data')}<span class="error">{issueFor('data')}</span>{/if}
@@ -245,11 +245,12 @@
 			<button
 				type="button"
 				onclick={() => block.type === 'bitmap' && (block.data = emptyDrawing(block.w, block.h))}
-				>Clear</button
 			>
-			<button type="button" onclick={() => block.type === 'bitmap' && invertDrawing(block)}
-				>Invert</button
-			>
+				Clear
+			</button>
+			<button type="button" onclick={() => block.type === 'bitmap' && invertDrawing(block)}>
+				Invert
+			</button>
 			<label class="button">
 				Import image
 				<input type="file" accept="image/*" hidden onchange={importImage} />
