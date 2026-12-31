@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.1.2](https://github.com/bo0tzz/labelabelabel/compare/v0.1.1...v0.1.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @sindresorhus/slugify to v4 ([#34](https://github.com/bo0tzz/labelabelabel/issues/34)) ([dd3cdbc](https://github.com/bo0tzz/labelabelabel/commit/dd3cdbcbdaffeb2230a65568d5ea6199d590e0f8))
+* **deps:** update dependency @types/node to v22.20.8 ([#19](https://github.com/bo0tzz/labelabelabel/issues/19)) ([6e9ed66](https://github.com/bo0tzz/labelabelabel/commit/6e9ed66dc13567657bda33241f052d0ccd30183a))
+* **deps:** update dependency better-sqlite3 to v13.2.0 ([#23](https://github.com/bo0tzz/labelabelabel/issues/23)) ([9b08fe2](https://github.com/bo0tzz/labelabelabel/commit/9b08fe25684af82c12902006b7baf2d27fdd503a))
+* **deps:** update dependency fontkit to v3 ([#35](https://github.com/bo0tzz/labelabelabel/issues/35)) ([870b354](https://github.com/bo0tzz/labelabelabel/commit/870b3540db2bad5d2cf19aaa86d262568edd3de9))
+* **deps:** update dependency globals to v17.15.1 ([#24](https://github.com/bo0tzz/labelabelabel/issues/24)) ([3d3f35d](https://github.com/bo0tzz/labelabelabel/commit/3d3f35df46b7cad8c12fe3ff7b4be61c1ea15d95))
+* **deps:** update dependency net-snmp to v3.29.3 ([#20](https://github.com/bo0tzz/labelabelabel/issues/20)) ([cad3abd](https://github.com/bo0tzz/labelabelabel/commit/cad3abdf96b78e913104bfed8fe186e14ef278d7))
+* **deps:** update dependency prettier to v3.10.3 ([#25](https://github.com/bo0tzz/labelabelabel/issues/25)) ([95b7bfc](https://github.com/bo0tzz/labelabelabel/commit/95b7bfc64b42bc4b98f84dd86e279094ad745eea))
+* **deps:** update dependency tsx to v4.23.18 ([#21](https://github.com/bo0tzz/labelabelabel/issues/21)) ([31b3084](https://github.com/bo0tzz/labelabelabel/commit/31b308451f5c11d1ac404875876356e31e95c1ea))
+* **deps:** update dependency typescript-eslint to v8.79.0 ([#31](https://github.com/bo0tzz/labelabelabel/issues/31)) ([6364592](https://github.com/bo0tzz/labelabelabel/commit/636459291726ffb831a556824077d5f379a424e1))
+* **deps:** update dependency valibot to v1.6.0 ([#26](https://github.com/bo0tzz/labelabelabel/issues/26)) ([24702d2](https://github.com/bo0tzz/labelabelabel/commit/24702d23698204a0125d7161137a1359e0bd13b4))
+* **deps:** update dependency vite to v8.4.6 ([#7](https://github.com/bo0tzz/labelabelabel/issues/7)) ([fc3f6e2](https://github.com/bo0tzz/labelabelabel/commit/fc3f6e29980a22c2ed8a539839b5c4e15ae5a7c4))
+* **deps:** update dependency vitest to v5 ([#37](https://github.com/bo0tzz/labelabelabel/issues/37)) ([cb973ad](https://github.com/bo0tzz/labelabelabel/commit/cb973adbf9b5d77263ff466fa93a51ed21994e4d))
+* **deps:** update googleapis/release-please-action action to v5.0.4 ([#22](https://github.com/bo0tzz/labelabelabel/issues/22)) ([8107156](https://github.com/bo0tzz/labelabelabel/commit/8107156b96eb26163ccf6f772edd40741185ae5b))
+* **deps:** update node.js to v26 ([#38](https://github.com/bo0tzz/labelabelabel/issues/38)) ([eb84cad](https://github.com/bo0tzz/labelabelabel/commit/eb84cad0b1606faf558f89fbdd1a5a539d08f161))
+* **deps:** update pnpm to v12.31.0 ([#32](https://github.com/bo0tzz/labelabelabel/issues/32)) ([b4d3046](https://github.com/bo0tzz/labelabelabel/commit/b4d3046a1c87d22aefb6417aeea8039bb2b448be))
+* **deps:** update svelte ([#8](https://github.com/bo0tzz/labelabelabel/issues/8)) ([af2c7c3](https://github.com/bo0tzz/labelabelabel/commit/af2c7c36d55caa51414ab76a1eb3a496b7a88416))
+* **mise:** update tool pnpm to 12 ([#33](https://github.com/bo0tzz/labelabelabel/issues/33)) ([5fe7247](https://github.com/bo0tzz/labelabelabel/commit/5fe72477b1088f587d0e2fabcb737b47f41f3689))
+* round the print deadline so IPP jobs don't fail on fractional length ([e334a29](https://github.com/bo0tzz/labelabelabel/commit/e334a29ac7c6198c246574224f88a3ccecaf139f))
+* round the print deadline so IPP jobs don't fail on fractional lengths ([d36be74](https://github.com/bo0tzz/labelabelabel/commit/d36be748bbd3b3116495745076cb0f57da23f39c))
+
 ## [0.1.1](https://github.com/bo0tzz/labelabelabel/compare/v0.1.0...v0.1.1) (2026-12-20)
 
 
