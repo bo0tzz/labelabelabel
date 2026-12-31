@@ -15,4 +15,12 @@ describe('printDeadlineMs', () => {
 		const short = createBitmap(mmToDots(10, 180), media.dots);
 		expect(printDeadlineMs([short], { media })).toBeGreaterThanOrEqual(30_000);
 	});
+
+	it('is a whole number of milliseconds, as AbortSignal.timeout requires', () => {
+		// 1001 dots at 360 dpi is not a whole number of millimetres.
+		const odd = createBitmap(1001, media.dots);
+		const deadline = printDeadlineMs([odd], { media, highRes: true });
+		expect(Number.isInteger(deadline)).toBe(true);
+		expect(() => AbortSignal.timeout(deadline)).not.toThrow();
+	});
 });
