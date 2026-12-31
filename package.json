@@ -56,7 +56,7 @@
 		"image-q": "4.0.0",
 		"ipp-encoder": "5.0.0",
 		"nanoid": "6.0.2",
-		"net-snmp": "3.29.2",
+		"net-snmp": "3.29.3",
 		"qrcode": "1.5.4",
 		"runed": "0.37.1",
 		"uint8array-extras": "1.6.0",
